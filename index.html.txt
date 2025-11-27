@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Terabox Player - View & Play Video</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <i class="fas fa-play-circle"></i>
+                <h1>Terabox Player</h1>
+            </div>
+            <p class="tagline">View & Play Terabox Links Easily</p>
+        </header>
+
+        <!-- Input Section -->
+        <section class="input-section">
+            <div class="input-wrapper">
+                <input 
+                    type="text" 
+                    id="teraboxUrl" 
+                    placeholder="Paste Terabox link here... (e.g., https://terabox.com/s/xxxxx)"
+                    autocomplete="off"
+                >
+                <button id="playBtn" onclick="processLink()">
+                    <i class="fas fa-play"></i>
+                    <span>Play</span>
+                </button>
+            </div>
+            <div class="supported-links">
+                <span>Supported:</span>
+                <code>terabox.com</code>
+                <code>teraboxapp.com</code>
+                <code>1024tera.com</code>
+                <code>4funbox.com</code>
+            </div>
+        </section>
+
+        <!-- Loading -->
+        <div class="loading" id="loading">
+            <div class="spinner"></div>
+            <p>Processing link...</p>
+        </div>
+
+        <!-- Error Message -->
+        <div class="error-message" id="errorMessage">
+            <i class="fas fa-exclamation-circle"></i>
+            <span id="errorText"></span>
+        </div>
+
+        <!-- Player Section -->
+        <section class="player-section" id="playerSection">
+            <div class="video-container">
+                <div class="video-wrapper" id="videoWrapper">
+                    <!-- Video player will be inserted here -->
+                </div>
+                <div class="video-controls">
+                    <button onclick="toggleFullscreen()" title="Fullscreen">
+                        <i class="fas fa-expand"></i>
+                    </button>
+                    <button onclick="openInNewTab()" title="Open in new tab">
+                        <i class="fas fa-external-link-alt"></i>
+                    </button>
+                    <button onclick="copyLink()" title="Copy link">
+                        <i class="fas fa-copy"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Video Info -->
+            <div class="video-info" id="videoInfo">
+                <h3 id="videoTitle">Video Title</h3>
+                <div class="video-meta">
+                    <span id="videoSize"><i class="fas fa-file"></i> -</span>
+                    <span id="videoDate"><i class="fas fa-calendar"></i> -</span>
+                </div>
+            </div>
+
+            <!-- Download Options -->
+            <div class="download-section">
+                <h4><i class="fas fa-download"></i> Download Options</h4>
+                <div class="download-buttons" id="downloadButtons">
+                    <!-- Download buttons will be inserted here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- History Section -->
+        <section class="history-section">
+            <div class="history-header">
+                <h3><i class="fas fa-history"></i> Recent Links</h3>
+                <button onclick="clearHistory()" class="clear-btn">
+                    <i class="fas fa-trash"></i> Clear
+                </button>
+            </div>
+            <div class="history-list" id="historyList">
+                <p class="no-history">No recent links</p>
+            </div>
+        </section>
+
+        <!-- Features -->
+        <section class="features">
+            <div class="feature-card">
+                <i class="fas fa-bolt"></i>
+                <h4>Fast Streaming</h4>
+                <p>Stream videos directly without downloading</p>
+            </div>
+            <div class="feature-card">
+                <i class="fas fa-shield-alt"></i>
+                <h4>Safe & Secure</h4>
+                <p>No data stored on our servers</p>
+            </div>
+            <div class="feature-card">
+                <i class="fas fa-mobile-alt"></i>
+                <h4>Mobile Friendly</h4>
+                <p>Works on all devices</p>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>&copy; 2024 Terabox Player. For educational purposes only.</p>
+            <p class="disclaimer">We are not affiliated with Terabox.</p>
+        </footer>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">
+        <i class="fas fa-check-circle"></i>
+        <span id="toastMessage">Link copied!</span>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
